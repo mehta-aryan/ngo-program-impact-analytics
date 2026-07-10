@@ -1,0 +1,130 @@
+# ============================================================================
+# config.yaml
+# Central configuration for the NGO Program Impact & Volunteer Analytics
+# Platform. All scripts (generation, cleaning, feature engineering, modeling,
+# dashboard) read from this file so that parameters are defined ONCE.
+#
+# NOTE ON DATA: All data produced using these parameters is 100% SYNTHETIC.
+# See docs/DATA_PROVENANCE.md for the full disclosure statement.
+# ============================================================================
+
+project:
+  name: "NGO Program Impact & Volunteer Analytics Platform"
+  org_name_synthetic: "InAmigos Foundation (Synthetic Demo Instance)"
+  random_seed: 42
+  start_year: 2020
+  end_date: "2025-12-31"          # last full month of synthetic activity
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  figures_dir: "reports/figures"
+  volunteers_file: "volunteers_raw.csv"
+  programs_file: "programs_raw.csv"
+  states_file: "states_raw.csv"
+  activity_file: "program_activity_raw.csv"
+
+volunteer_counts:
+  n_volunteers: 240                # > 200 requirement, gives room for dupes/attrition
+
+programs:
+  # 6 programs mirroring realistic NGO service lines
+  - program_id: "PRG01"
+    program_name: "Education for All"
+    category: "Education"
+    launch_date: "2020-01-15"
+    base_monthly_activity_rate: 0.85   # relative activity intensity multiplier
+  - program_id: "PRG02"
+    program_name: "Community Health Outreach"
+    category: "Health"
+    launch_date: "2020-03-01"
+    base_monthly_activity_rate: 0.95
+  - program_id: "PRG03"
+    program_name: "Skill & Livelihood Mission"
+    category: "Livelihood"
+    launch_date: "2020-06-01"
+    base_monthly_activity_rate: 0.70
+  - program_id: "PRG04"
+    program_name: "Green Earth Initiative"
+    category: "Environment"
+    launch_date: "2021-01-10"
+    base_monthly_activity_rate: 0.60
+  - program_id: "PRG05"
+    program_name: "Disaster Relief & Resilience"
+    category: "Disaster Relief"
+    launch_date: "2020-05-01"
+    base_monthly_activity_rate: 0.50   # spiky / seasonal, not steady
+  - program_id: "PRG06"
+    program_name: "Women Empowerment Circle"
+    category: "Women Empowerment"
+    launch_date: "2021-04-01"
+    base_monthly_activity_rate: 0.75
+
+# 28 Indian states grouped into regions, with a synthetic "development_index"
+# (0-1, higher = more developed) used to drive heterogeneity in reporting
+# quality, engagement, and beneficiary reach. This index is FICTIONAL and
+# only used to make the synthetic data internally consistent/realistic.
+states:
+  - { state: "Andhra Pradesh",    region: "South",      development_index: 0.62, tier: "Tier2" }
+  - { state: "Arunachal Pradesh", region: "Northeast",   development_index: 0.41, tier: "Tier3" }
+  - { state: "Assam",             region: "Northeast",   development_index: 0.45, tier: "Tier3" }
+  - { state: "Bihar",             region: "East",        development_index: 0.35, tier: "Tier3" }
+  - { state: "Chhattisgarh",      region: "Central",     development_index: 0.44, tier: "Tier3" }
+  - { state: "Goa",               region: "West",        development_index: 0.81, tier: "Tier1" }
+  - { state: "Gujarat",           region: "West",        development_index: 0.74, tier: "Tier1" }
+  - { state: "Haryana",           region: "North",       development_index: 0.68, tier: "Tier2" }
+  - { state: "Himachal Pradesh",  region: "North",       development_index: 0.70, tier: "Tier2" }
+  - { state: "Jharkhand",         region: "East",        development_index: 0.40, tier: "Tier3" }
+  - { state: "Karnataka",         region: "South",       development_index: 0.76, tier: "Tier1" }
+  - { state: "Kerala",            region: "South",       development_index: 0.86, tier: "Tier1" }
+  - { state: "Madhya Pradesh",    region: "Central",     development_index: 0.46, tier: "Tier3" }
+  - { state: "Maharashtra",       region: "West",        development_index: 0.78, tier: "Tier1" }
+  - { state: "Manipur",           region: "Northeast",   development_index: 0.48, tier: "Tier3" }
+  - { state: "Meghalaya",         region: "Northeast",   development_index: 0.47, tier: "Tier3" }
+  - { state: "Mizoram",           region: "Northeast",   development_index: 0.53, tier: "Tier2" }
+  - { state: "Nagaland",          region: "Northeast",   development_index: 0.46, tier: "Tier3" }
+  - { state: "Odisha",            region: "East",        development_index: 0.49, tier: "Tier2" }
+  - { state: "Punjab",            region: "North",       development_index: 0.69, tier: "Tier2" }
+  - { state: "Rajasthan",         region: "North",       development_index: 0.52, tier: "Tier2" }
+  - { state: "Sikkim",            region: "Northeast",   development_index: 0.72, tier: "Tier1" }
+  - { state: "Tamil Nadu",        region: "South",       development_index: 0.79, tier: "Tier1" }
+  - { state: "Telangana",         region: "South",       development_index: 0.73, tier: "Tier1" }
+  - { state: "Tripura",           region: "Northeast",   development_index: 0.50, tier: "Tier2" }
+  - { state: "Uttar Pradesh",     region: "North",       development_index: 0.42, tier: "Tier3" }
+  - { state: "Uttarakhand",       region: "North",       development_index: 0.63, tier: "Tier2" }
+  - { state: "West Bengal",       region: "East",        development_index: 0.58, tier: "Tier2" }
+
+# Messiness / realism injection parameters (see data_generation.py)
+messiness:
+  missing_value_rate:
+    volunteer_email: 0.12
+    volunteer_phone: 0.08
+    volunteer_age: 0.05
+    activity_beneficiaries: 0.09
+    activity_hours: 0.04
+  duplicate_rate:
+    volunteers: 0.03          # fraction of extra near-duplicate volunteer rows
+    activity: 0.02
+  outlier_rate:
+    activity_hours_extreme: 0.01     # e.g. 500-9999 hours in a single log
+    volunteer_age_extreme: 0.01      # e.g. age 5 or 108
+  inconsistent_state_formatting_rate: 0.15   # casing/whitespace/abbreviation noise
+  inconsistent_date_format_rate: 0.30        # mixed date string formats in raw activity log
+  attrition:
+    base_annual_dropout_rate: 0.22   # baseline volunteer attrition per year
+    disaster_relief_dropout_multiplier: 1.6  # burnout-prone program
+  seasonality:
+    # multiplier applied to expected monthly activity volume, by calendar month
+    monthly_multiplier:
+      1: 0.90   # Jan
+      2: 0.95   # Feb
+      3: 1.00   # Mar
+      4: 0.85   # Apr (summer slump begins)
+      5: 0.70   # May (peak summer heat, lower fieldwork)
+      6: 0.75   # Jun (monsoon onset disruption)
+      7: 0.80   # Jul (monsoon)
+      8: 0.90   # Aug
+      9: 1.05   # Sep
+      10: 1.20  # Oct (festive season community drives)
+      11: 1.30  # Nov (year-end CSR + festive volunteering peak)
+      12: 1.10  # Dec

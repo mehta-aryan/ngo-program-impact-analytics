@@ -1,0 +1,67 @@
+# ============================================================================
+# .gitignore - NGO Program Impact & Volunteer Analytics Platform
+# ============================================================================
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Virtual environments -----------------------------------------------------
+venv/
+env/
+ENV/
+.venv/
+.conda/
+
+# --- Jupyter -------------------------------------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# --- Testing / coverage -----------------------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- OS / editor cruft --------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Streamlit --------------------------------------------------------------------
+.streamlit/secrets.toml
+
+# --- Logs -----------------------------------------------------------------------------
+*.log
+
+# Windows Zone Identifier files
+*.Zone.Identifier
+*:[Zz]one.Identifier
+
+# NOTE: data/raw and data/processed CSVs are intentionally NOT ignored in this
+# portfolio project so reviewers can inspect the synthetic dataset directly
+# without needing to re-run generation. Uncomment below if you prefer a
+# generation-only workflow:
+# data/raw/*.csv
+# data/processed/*.csv
+

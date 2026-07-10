@@ -1,0 +1,29 @@
+state,region,development_index,tier
+Andhra Pradesh,South,0.62,Tier2
+Arunachal Pradesh,Northeast,0.41,Tier3
+Assam,Northeast,0.45,Tier3
+Bihar,East,0.35,Tier3
+Chhattisgarh,Central,0.44,Tier3
+Goa,West,0.81,Tier1
+Gujarat,West,0.74,Tier1
+Haryana,North,0.68,Tier2
+Himachal Pradesh,North,0.7,Tier2
+Jharkhand,East,0.4,Tier3
+Karnataka,South,0.76,Tier1
+Kerala,South,0.86,Tier1
+Madhya Pradesh,Central,0.46,Tier3
+Maharashtra,West,0.78,Tier1
+Manipur,Northeast,0.48,Tier3
+Meghalaya,Northeast,0.47,Tier3
+Mizoram,Northeast,0.53,Tier2
+Nagaland,Northeast,0.46,Tier3
+Odisha,East,0.49,Tier2
+Punjab,North,0.69,Tier2
+Rajasthan,North,0.52,Tier2
+Sikkim,Northeast,0.72,Tier1
+Tamil Nadu,South,0.79,Tier1
+Telangana,South,0.73,Tier1
+Tripura,Northeast,0.5,Tier2
+Uttar Pradesh,North,0.42,Tier3
+Uttarakhand,North,0.63,Tier2
+West Bengal,East,0.58,Tier2
