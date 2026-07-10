@@ -34,10 +34,10 @@ and `data/raw/GENERATION_LOG.txt` in the meantime).
 | 2 | Data Cleaning & Feature Engineering Pipeline | ✅ Complete |
 | 3 | EDA & Statistical Hypothesis Testing | ✅ Complete |
 | 4 | Clustering (State Performance Tiers) & Exploratory Logistic Regression | ✅ Complete |
-| 5 | Streamlit Dashboard & Static Visual Reports | ⏳ Pending |
+| 5 | Streamlit Dashboard & Static Visual Reports | ✅ Complete |
 | 6 | Automated Testing & Final Documentation | ⏳ Pending |
 
-## Repository Structure (current, through Phase 4)
+## Repository Structure (current, through Phase 5)
 
 ```
 ngo-program-impact-analytics/
@@ -63,8 +63,10 @@ ngo-program-impact-analytics/
 ├── reports/
 │   ├── STATS_REPORT.txt             <- full plain-language statistical report (Phase 3)
 │   ├── MODELING_REPORT.txt          <- full plain-language clustering/modeling report (Phase 4)
-│   └── figures/                     <- 10 exported static PNG charts
-├── dashboard/                        <- (Phase 5) Streamlit app
+│   └── figures/                     <- 10 exported static PNG charts + index README
+├── dashboard/
+│   ├── app.py                        <- interactive Streamlit dashboard (Phase 5)
+│   └── state_geo.py                  <- static lat/lon centroids for the 28-state bubble map
 ├── tests/                            <- (Phase 6) pytest suite
 └── docs/                              <- (Phase 6) methodology & data dictionary
 ```
@@ -168,6 +170,49 @@ This additionally produces:
 - `data/processed/logit_coefficients.csv` — exploratory model coefficients & odds ratios
 - `data/processed/states_to_watch.csv` — combined clustering + risk-model output for Phase 5
 
+## Phase 5 — What's Included
+
+- **`dashboard/app.py`** — an interactive Streamlit dashboard, purely a
+  *consumption* layer over `data/processed/` (it never regenerates,
+  re-cleans, or re-fits anything itself — if the processed data is
+  missing, it shows a clear, actionable error pointing at
+  `python src/data_pipeline.py` rather than a raw traceback).
+  - **Sidebar filters**: region, state, program category, and activity
+    date range — all KPIs and charts react live.
+  - **KPI row**: total volunteers, retention rate, total hours, total
+    beneficiaries reached — recomputed from the filtered data every time.
+  - **Overview tab**: monthly activity trend (dual-axis: hours + active
+    volunteers), volunteer counts and retention by program category,
+    status breakdown.
+  - **State Explorer tab**: an approximate bubble map (state centroid
+    coordinates, honestly labeled as approximate rather than a true
+    choropleth) colored by K-Means performance tier and sized by
+    volunteer count, plus a full state-level KPI table.
+  - **Hypothesis Tests tab**: the Phase 3 chi-square and t-test,
+    **recomputed live** on whatever subset of volunteers the current
+    filters leave in play (using the same scipy methodology as
+    `src/stats_analysis.py`), with graceful fallback messaging if a
+    filter selection leaves too little variation to run a test (e.g., a
+    single program category selected) rather than crashing.
+  - **Exploratory Model tab**: cluster profiles, logistic regression
+    coefficients/odds ratios, and the "states to watch" table — with the
+    same explicit "lightweight exploratory proof-of-concept, not a
+    production system" warning carried into the UI itself, not just the
+    underlying code comments.
+- **`dashboard/state_geo.py`** — static, publicly-known latitude/longitude
+  centroids for all 28 states, used only to place approximate bubble-map
+  markers.
+
+### How to run the dashboard
+
+```bash
+# Make sure the pipeline has been run at least once first:
+python src/data_pipeline.py
+
+# Then launch the dashboard:
+streamlit run dashboard/app.py
+```
+
 ## Key Findings So Far
 
 | Analysis | Result | Business Implication |
@@ -179,9 +224,6 @@ This additionally produces:
 
 ## Coming in Later Phases
 
-- **Phase 5:** A Streamlit dashboard with interactive filters, KPI cards, a
-  cluster/tier map, and hypothesis-test result panels; plus static exported
-  charts for the written report.
 - **Phase 6:** Automated pytest test suite, and finalized documentation
   (methodology, data dictionary, data provenance/disclosure statement).
 

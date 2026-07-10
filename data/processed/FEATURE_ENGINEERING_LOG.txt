@@ -1,37 +1,37 @@
-2026-07-09 11:57:42,633 | INFO | ==============================================================================
-2026-07-09 11:57:42,633 | INFO | NGO Program Impact & Volunteer Analytics Platform - FEATURE ENGINEERING LOG
-2026-07-09 11:57:42,633 | INFO | ==============================================================================
-2026-07-09 11:57:42,633 | INFO | 
+2026-07-09 20:54:08,260 | INFO | ==============================================================================
+2026-07-09 20:54:08,260 | INFO | NGO Program Impact & Volunteer Analytics Platform - FEATURE ENGINEERING LOG
+2026-07-09 20:54:08,260 | INFO | ==============================================================================
+2026-07-09 20:54:08,260 | INFO | 
 --- Loading cleaned tables from /home/claude/ngo-program-impact-analytics/data/processed ---
-2026-07-09 11:57:42,647 | INFO | Loaded: volunteers=240, activity=3540, states=28, programs=6 rows
-2026-07-09 11:57:42,647 | INFO | 
+2026-07-09 20:54:08,273 | INFO | Loaded: volunteers=240, activity=3540, states=28, programs=6 rows
+2026-07-09 20:54:08,273 | INFO | 
 ==============================================================================
-2026-07-09 11:57:42,647 | INFO | BUILDING: volunteer_features
-2026-07-09 11:57:42,647 | INFO | ==============================================================================
-2026-07-09 11:57:42,649 | INFO | Computed tenure_days / tenure_months for 240 volunteers relative to analysis end date 2025-12-31.
-2026-07-09 11:57:42,659 | INFO | 13 volunteers had zero logged activity rows after cleaning; their activity aggregates are set to 0 (not dropped from the volunteer table, since they remain valid registered volunteers).
-2026-07-09 11:57:42,663 | INFO | Computed engagement_consistency = active_months_count / eligible_months_since_join (capped at 1.0).
-2026-07-09 11:57:42,664 | INFO | Retention flag derived from status field. Statuses ['Active', 'On Leave'] counted as retained. Overall dataset retention rate: 32.9%.
-2026-07-09 11:57:42,664 | INFO | volunteer_features complete: 240 rows, 33 columns.
-2026-07-09 11:57:42,664 | INFO | 
+2026-07-09 20:54:08,273 | INFO | BUILDING: volunteer_features
+2026-07-09 20:54:08,273 | INFO | ==============================================================================
+2026-07-09 20:54:08,275 | INFO | Computed tenure_days / tenure_months for 240 volunteers relative to analysis end date 2025-12-31.
+2026-07-09 20:54:08,284 | INFO | 13 volunteers had zero logged activity rows after cleaning; their activity aggregates are set to 0 (not dropped from the volunteer table, since they remain valid registered volunteers).
+2026-07-09 20:54:08,288 | INFO | Computed engagement_consistency = active_months_count / eligible_months_since_join (capped at 1.0).
+2026-07-09 20:54:08,289 | INFO | Retention flag derived from status field. Statuses ['Active', 'On Leave'] counted as retained. Overall dataset retention rate: 32.9%.
+2026-07-09 20:54:08,289 | INFO | volunteer_features complete: 240 rows, 33 columns.
+2026-07-09 20:54:08,289 | INFO | 
 ==============================================================================
-2026-07-09 11:57:42,664 | INFO | BUILDING: state_monthly_features
-2026-07-09 11:57:42,664 | INFO | ==============================================================================
-2026-07-09 11:57:42,674 | INFO | Computed month-over-month %% growth in hours and beneficiaries reached, per state, using pandas pct_change() ordered chronologically within each state group.
-2026-07-09 11:57:42,674 | INFO | state_monthly_features complete: 1427 rows (states x active months), 10 columns.
-2026-07-09 11:57:42,675 | INFO | 
+2026-07-09 20:54:08,289 | INFO | BUILDING: state_monthly_features
+2026-07-09 20:54:08,289 | INFO | ==============================================================================
+2026-07-09 20:54:08,298 | INFO | Computed month-over-month %% growth in hours and beneficiaries reached, per state, using pandas pct_change() ordered chronologically within each state group.
+2026-07-09 20:54:08,298 | INFO | state_monthly_features complete: 1427 rows (states x active months), 10 columns.
+2026-07-09 20:54:08,298 | INFO | 
 ==============================================================================
-2026-07-09 11:57:42,675 | INFO | BUILDING: state_summary_features
-2026-07-09 11:57:42,675 | INFO | ==============================================================================
-2026-07-09 11:57:42,686 | INFO | Computed all-time per-state aggregates: volunteer counts, retention_rate (%%), avg_engagement_consistency, total activity volume, and avg_reach_per_volunteer.
-2026-07-09 11:57:42,686 | INFO | state_summary_features complete: 28 rows (one per state), 13 columns.
-2026-07-09 11:57:42,697 | INFO | 
+2026-07-09 20:54:08,298 | INFO | BUILDING: state_summary_features
+2026-07-09 20:54:08,298 | INFO | ==============================================================================
+2026-07-09 20:54:08,308 | INFO | Computed all-time per-state aggregates: volunteer counts, retention_rate (%%), avg_engagement_consistency, total activity volume, and avg_reach_per_volunteer.
+2026-07-09 20:54:08,308 | INFO | state_summary_features complete: 28 rows (one per state), 13 columns.
+2026-07-09 20:54:08,318 | INFO | 
 ==============================================================================
-2026-07-09 11:57:42,697 | INFO | FEATURE ENGINEERING SUMMARY
-2026-07-09 11:57:42,698 | INFO | ==============================================================================
-2026-07-09 11:57:42,698 | INFO | volunteer_features.csv:        240 rows
-2026-07-09 11:57:42,698 | INFO | state_monthly_features.csv:    1427 rows
-2026-07-09 11:57:42,698 | INFO | state_summary_features.csv:    28 rows
-2026-07-09 11:57:42,698 | INFO | 
+2026-07-09 20:54:08,318 | INFO | FEATURE ENGINEERING SUMMARY
+2026-07-09 20:54:08,318 | INFO | ==============================================================================
+2026-07-09 20:54:08,318 | INFO | volunteer_features.csv:        240 rows
+2026-07-09 20:54:08,318 | INFO | state_monthly_features.csv:    1427 rows
+2026-07-09 20:54:08,318 | INFO | state_summary_features.csv:    28 rows
+2026-07-09 20:54:08,318 | INFO | 
 All feature tables written to: /home/claude/ngo-program-impact-analytics/data/processed
-2026-07-09 11:57:42,698 | INFO | Full feature engineering log persisted to: /home/claude/ngo-program-impact-analytics/data/processed/FEATURE_ENGINEERING_LOG.txt
+2026-07-09 20:54:08,318 | INFO | Full feature engineering log persisted to: /home/claude/ngo-program-impact-analytics/data/processed/FEATURE_ENGINEERING_LOG.txt
