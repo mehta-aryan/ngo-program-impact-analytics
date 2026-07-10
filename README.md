@@ -1,8 +1,8 @@
 # NGO Program Impact & Volunteer Analytics Platform
 
-> **Status:** 🚧 Work in progress — built in sequential phases. This README is a
-> skeleton for Phase 1 and will be fully expanded with architecture diagrams,
-> methodology, and results in **Phase 6**.
+> **Status:** 🚧 Work in progress — built in sequential phases (currently
+> through Phase 3 of 6). This README will be fully expanded with architecture
+> diagrams, methodology, and results in **Phase 6**.
 
 ## Overview
 
@@ -32,12 +32,12 @@ and `data/raw/GENERATION_LOG.txt` in the meantime).
 |---|---|---|
 | 1 | Setup & Synthetic Data Generation | ✅ Complete |
 | 2 | Data Cleaning & Feature Engineering Pipeline | ✅ Complete |
-| 3 | EDA & Statistical Hypothesis Testing | ⏳ Pending |
+| 3 | EDA & Statistical Hypothesis Testing | ✅ Complete |
 | 4 | Clustering (State Performance Tiers) & Exploratory Logistic Regression | ⏳ Pending |
 | 5 | Streamlit Dashboard & Static Visual Reports | ⏳ Pending |
 | 6 | Automated Testing & Final Documentation | ⏳ Pending |
 
-## Repository Structure (current, through Phase 2)
+## Repository Structure (current, through Phase 3)
 
 ```
 ngo-program-impact-analytics/
@@ -51,81 +51,89 @@ ngo-program-impact-analytics/
 │   ├── data_generation.py          <- synthetic data generation engine (Phase 1)
 │   ├── cleaning.py                  <- missing values, dedup, standardization (Phase 2)
 │   ├── feature_engineering.py       <- derived analysis-ready feature tables (Phase 2)
-│   └── data_pipeline.py             <- orchestrates generation -> cleaning -> features
+│   ├── data_pipeline.py             <- orchestrates generation -> cleaning -> features
+│   └── stats_analysis.py            <- EDA, correlations, chi-square, t-test (Phase 3)
 ├── data/
 │   ├── raw/                        <- generated raw (intentionally messy) CSVs + generation log
 │   └── processed/                  <- cleaned tables, feature tables, cleaning/FE audit logs
-├── notebooks/                       <- (Phase 3) EDA notebooks
+├── notebooks/
+│   ├── 01_EDA.ipynb                 <- thin notebook wrapper around stats_analysis.py
+│   └── _build_eda_notebook.py       <- utility that (re)generates the notebook JSON
 ├── reports/
-│   └── figures/                     <- (Phase 5) exported static charts
+│   ├── STATS_REPORT.txt             <- full plain-language statistical report
+│   └── figures/                     <- 6 exported static PNG charts
 ├── dashboard/                        <- (Phase 5) Streamlit app
 ├── tests/                            <- (Phase 6) pytest suite
 └── docs/                              <- (Phase 6) methodology & data dictionary
 ```
 
-## Phase 2 — What's Included
+## Phase 3 — What's Included
 
-- **`src/cleaning.py`** — reads the messy raw tables and produces clean,
-  analysis-ready tables in `data/processed/`:
-  - Standardizes all 28 state names from 55-137 messy raw string variants
-    (whitespace, casing, abbreviations) back to a canonical list.
-  - Parses 5 different real-world date string formats into a single
-    canonical datetime column.
-  - Detects and resolves near-duplicate volunteer registrations (keeping the
-    earliest / most-complete record) and drops exact-duplicate activity logs.
-  - Imputes missing values using **documented, defensible strategies**
-    (group-wise medians, not blind global means/constants) — age by
-    (state, program), hours by activity type, beneficiaries via an
-    effort-based ratio estimate. Contact fields (email/phone) are **never
-    fabricated** — missing values become an explicit `"Not Provided"`.
-  - Caps implausible outliers (e.g. 9999-hour activity logs, ages of 5 or
-    108) via non-destructive winsorization, always preserving the original
-    raw value in a parallel `_raw` column plus a boolean flag column.
-  - Every transformation is counted and logged to
-    `data/processed/CLEANING_REPORT.txt`.
+- **`src/stats_analysis.py`** — the full Phase 3 analysis engine, covering:
+  1. **Summary statistics** — volunteer demographics (gender, age, education,
+     status), program/state distribution, and activity-volume descriptive
+     stats.
+  2. **Time-series trend analysis** — monthly activity volume with a 3-month
+     rolling average, plus an explicit seasonality check (average hours by
+     calendar month) that empirically confirms the Nov festive-season peak
+     and Jun monsoon-slump trough engineered into the data back in Phase 1.
+  3. **Correlation analysis** — Pearson correlation matrices at both the
+     volunteer level (tenure, hours, reach, engagement consistency, age vs.
+     retention) and the state level (development index vs. retention/reach),
+     exported as a dual heatmap.
+  4. **Chi-square test of independence** — tests whether volunteer retention
+     is associated with program category, with contingency table, Cramer's V
+     effect size, and a plain-language business interpretation either way.
+  5. **Two-sample t-test** — compares average engagement consistency (share
+     of eligible months with any logged activity) between Tier 1 (more
+     developed) and Tier 3 (less developed) states, including a Levene's-test
+     check to correctly choose Student's vs. Welch's t-test, Cohen's d effect
+     size, and a business interpretation. This test was deliberately run on
+     engagement consistency rather than raw hours contributed, since raw
+     hours proved heavily right-skewed by a small number of outlier-capped
+     activity logs — engagement consistency is bounded [0,1] and gives a
+     more statistically defensible comparison.
+  - Every statistic is accompanied by a **plain-language interpretation**
+    written for NGO leadership, not just raw output — and every result
+    (significant or not) is reported honestly.
+  - All 6 charts are exported as static PNGs to `reports/figures/`, and the
+    complete numeric + narrative report is persisted to
+    `reports/STATS_REPORT.txt`.
 
-- **`src/feature_engineering.py`** — derives three analysis-ready feature
-  tables from the cleaned data:
-  - `volunteer_features.csv` — tenure, total hours/beneficiaries,
-    reach-per-hour, active-months count, recency (months since last
-    activity), engagement consistency, and a retention flag.
-  - `state_monthly_features.csv` — monthly active volunteers, hours,
-    beneficiaries reached, and month-over-month growth % per state.
-  - `state_summary_features.csv` — all-time per-state rollups (retention
-    rate, avg reach per volunteer, avg engagement consistency) joined with
-    region/development-index/tier metadata, ready for Phase 4 clustering.
-  - Logged to `data/processed/FEATURE_ENGINEERING_LOG.txt`.
+- **`notebooks/01_EDA.ipynb`** — a deliberately thin notebook that imports
+  and calls the exact same functions from `stats_analysis.py`, so the
+  notebook can never drift out of sync with the "real" pipeline script.
+  Regenerate it any time with `python notebooks/_build_eda_notebook.py`.
 
-- **`src/data_pipeline.py`** + **`Makefile`** — orchestrate all three stages
-  end-to-end, with flags to skip regeneration or run a single stage.
-
-### How to run Phase 1 + 2
+### How to run Phase 1 + 2 + 3
 
 ```bash
 # 1. Create environment
 pip install -r requirements.txt
 # (or: conda env create -f environment.yml && conda activate ngo-analytics)
 
-# 2. Run the full pipeline (generation -> cleaning -> feature engineering)
+# 2. Run the full data pipeline (generation -> cleaning -> feature engineering)
 python src/data_pipeline.py
 # or: make pipeline
 
-# Other useful commands:
-python src/data_pipeline.py --skip-generation   # reuse existing data/raw/*.csv
-python src/data_pipeline.py --only cleaning     # run a single stage
-make clean-outputs                               # remove all generated CSVs
+# 3. Run the EDA & statistical testing analysis
+python src/stats_analysis.py
+# or open notebooks/01_EDA.ipynb and "Run All"
 ```
 
-This produces:
-- `data/raw/{programs_raw.csv, states_raw.csv, volunteers_raw.csv, program_activity_raw.csv, GENERATION_LOG.txt}`
-- `data/processed/{programs_clean.csv, states_clean.csv, volunteers_clean.csv, program_activity_clean.csv, CLEANING_REPORT.txt}`
-- `data/processed/{volunteer_features.csv, state_monthly_features.csv, state_summary_features.csv, FEATURE_ENGINEERING_LOG.txt}`
+This additionally produces:
+- `reports/STATS_REPORT.txt` — full statistical report with business interpretations
+- `reports/figures/{01_volunteer_demographics, 02_monthly_hours_trend, 03_seasonality_pattern, 04_correlation_heatmaps, 05_chi_square_retention_by_program, 06_ttest_engagement_by_tier}.png`
+
+## Key Findings So Far (Phase 3)
+
+| Test | Result | Business Implication |
+|---|---|---|
+| Chi-square: retention × program category | Not significant (p = 0.368) | Retention interventions should be organization-wide, not program-specific |
+| Two-sample t-test: engagement consistency, Tier1 vs Tier3 | **Significant** (p = 0.0017, Cohen's d ≈ 0.51) | Lagging states need coordination-capacity investment, not just recruitment |
 
 ## Coming in Later Phases
 
-- **Phase 3:** Exploratory data analysis, time-series trend analysis,
-  correlation study, chi-square test of independence, and two-sample t-tests
-  — each translated into plain-language business recommendations.
 - **Phase 4:** PCA + K-Means clustering to segment states into performance
   tiers (with justified choice of *k*), and a logistic regression model
   framed strictly as a **lightweight exploratory proof-of-concept** for

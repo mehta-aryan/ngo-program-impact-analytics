@@ -1,42 +1,42 @@
-2026-07-08 08:15:48,922 | INFO | ==============================================================================
-2026-07-08 08:15:48,922 | INFO | NGO Program Impact & Volunteer Analytics Platform - DATA GENERATION LOG
-2026-07-08 08:15:48,923 | INFO | 100% SYNTHETIC DATA. Random seed = 42
-2026-07-08 08:15:48,923 | INFO | ==============================================================================
-2026-07-08 08:15:48,923 | INFO | 
+2026-07-08 20:00:13,024 | INFO | ==============================================================================
+2026-07-08 20:00:13,024 | INFO | NGO Program Impact & Volunteer Analytics Platform - DATA GENERATION LOG
+2026-07-08 20:00:13,024 | INFO | 100% SYNTHETIC DATA. Random seed = 42
+2026-07-08 20:00:13,024 | INFO | ==============================================================================
+2026-07-08 20:00:13,024 | INFO | 
 Starting synthetic data generation for: InAmigos Foundation (Synthetic Demo Instance)
-2026-07-08 08:15:48,923 | INFO | Target: 6 programs | 28 states | 200+ volunteers | active since 2020
-2026-07-08 08:15:48,923 | INFO | 
+2026-07-08 20:00:13,024 | INFO | Target: 6 programs | 28 states | 200+ volunteers | active since 2020
+2026-07-08 20:00:13,024 | INFO | 
 --- Generating programs_raw.csv (dimension table) ---
-2026-07-08 08:15:48,927 | INFO | Wrote 6 programs to /home/claude/ngo-program-impact-analytics/data/raw/programs_raw.csv
-2026-07-08 08:15:48,927 | INFO | 
+2026-07-08 20:00:13,027 | INFO | Wrote 6 programs to /home/claude/ngo-program-impact-analytics/data/raw/programs_raw.csv
+2026-07-08 20:00:13,027 | INFO | 
 --- Generating states_raw.csv (dimension table) ---
-2026-07-08 08:15:48,928 | INFO | Wrote 28 states to /home/claude/ngo-program-impact-analytics/data/raw/states_raw.csv
-2026-07-08 08:15:48,928 | INFO | 
+2026-07-08 20:00:13,028 | INFO | Wrote 28 states to /home/claude/ngo-program-impact-analytics/data/raw/states_raw.csv
+2026-07-08 20:00:13,028 | INFO | 
 --- Generating volunteers_raw.csv ---
-2026-07-08 08:15:48,982 | INFO | Generated 240 base volunteers + 7 injected near-duplicate rows (duplicate_rate=0.03) = 247 total rows
-2026-07-08 08:15:48,983 | INFO | Missing value injection -> email: 12%, phone: 8%, age: 5%
-2026-07-08 08:15:48,983 | INFO | Inconsistent state-string formatting rate: 15%
-2026-07-08 08:15:48,983 | INFO | Age outlier injection rate: 1% (values like 5, 14, 99, 108)
-2026-07-08 08:15:48,985 | INFO | Wrote volunteers table to /home/claude/ngo-program-impact-analytics/data/raw/volunteers_raw.csv (247 rows)
-2026-07-08 08:15:48,985 | INFO | 
+2026-07-08 20:00:13,050 | INFO | Generated 240 base volunteers + 7 injected near-duplicate rows (duplicate_rate=0.03) = 247 total rows
+2026-07-08 20:00:13,050 | INFO | Missing value injection -> email: 12%, phone: 8%, age: 5%
+2026-07-08 20:00:13,050 | INFO | Inconsistent state-string formatting rate: 15%
+2026-07-08 20:00:13,050 | INFO | Age outlier injection rate: 1% (values like 5, 14, 99, 108)
+2026-07-08 20:00:13,052 | INFO | Wrote volunteers table to /home/claude/ngo-program-impact-analytics/data/raw/volunteers_raw.csv (247 rows)
+2026-07-08 20:00:13,052 | INFO | 
 --- Generating program_activity_raw.csv (fact table) ---
-2026-07-08 08:15:49,115 | INFO | Generated 3646 base activity logs across 247 volunteers
-2026-07-08 08:15:49,115 | INFO | Injected 72 exact-duplicate activity rows (duplicate_rate=0.02)
-2026-07-08 08:15:49,115 | INFO | Missing value injection -> hours_contributed: 4%, beneficiaries_reached: 9%
-2026-07-08 08:15:49,115 | INFO | Extreme hours outlier injection rate: 1% (values like 500-9999)
-2026-07-08 08:15:49,115 | INFO | Seasonality applied via monthly multipliers (monsoon dip Jun-Jul, festive peak Oct-Nov) per config.yaml
-2026-07-08 08:15:49,131 | INFO | Wrote program_activity table to /home/claude/ngo-program-impact-analytics/data/raw/program_activity_raw.csv (3718 rows)
-2026-07-08 08:15:49,131 | INFO | 
+2026-07-08 20:00:13,155 | INFO | Generated 3646 base activity logs across 247 volunteers
+2026-07-08 20:00:13,155 | INFO | Injected 72 exact-duplicate activity rows (duplicate_rate=0.02)
+2026-07-08 20:00:13,155 | INFO | Missing value injection -> hours_contributed: 4%, beneficiaries_reached: 9%
+2026-07-08 20:00:13,155 | INFO | Extreme hours outlier injection rate: 1% (values like 500-9999)
+2026-07-08 20:00:13,155 | INFO | Seasonality applied via monthly multipliers (monsoon dip Jun-Jul, festive peak Oct-Nov) per config.yaml
+2026-07-08 20:00:13,166 | INFO | Wrote program_activity table to /home/claude/ngo-program-impact-analytics/data/raw/program_activity_raw.csv (3718 rows)
+2026-07-08 20:00:13,166 | INFO | 
 ==============================================================================
-2026-07-08 08:15:49,131 | INFO | GENERATION SUMMARY
-2026-07-08 08:15:49,131 | INFO | ==============================================================================
-2026-07-08 08:15:49,131 | INFO | Programs:          6 rows
-2026-07-08 08:15:49,131 | INFO | States:            28 rows
-2026-07-08 08:15:49,131 | INFO | Volunteers (raw):  247 rows (240 unique base + duplicates)
-2026-07-08 08:15:49,131 | INFO | Program Activity:  3718 rows
-2026-07-08 08:15:49,132 | INFO | Date range:        2020-01-01 to 2025-12-31
-2026-07-08 08:15:49,132 | INFO | 
+2026-07-08 20:00:13,166 | INFO | GENERATION SUMMARY
+2026-07-08 20:00:13,166 | INFO | ==============================================================================
+2026-07-08 20:00:13,166 | INFO | Programs:          6 rows
+2026-07-08 20:00:13,166 | INFO | States:            28 rows
+2026-07-08 20:00:13,166 | INFO | Volunteers (raw):  247 rows (240 unique base + duplicates)
+2026-07-08 20:00:13,166 | INFO | Program Activity:  3718 rows
+2026-07-08 20:00:13,166 | INFO | Date range:        2020-01-01 to 2025-12-31
+2026-07-08 20:00:13,166 | INFO | 
 All files written to: /home/claude/ngo-program-impact-analytics/data/raw
-2026-07-08 08:15:49,132 | INFO | Full audit log persisted to: /home/claude/ngo-program-impact-analytics/data/raw/GENERATION_LOG.txt
-2026-07-08 08:15:49,132 | INFO | 
+2026-07-08 20:00:13,166 | INFO | Full audit log persisted to: /home/claude/ngo-program-impact-analytics/data/raw/GENERATION_LOG.txt
+2026-07-08 20:00:13,166 | INFO | 
 *** REMINDER: ALL DATA IS SYNTHETIC. See docs/DATA_PROVENANCE.md ***
