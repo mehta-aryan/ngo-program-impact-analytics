@@ -1,0 +1,29 @@
+state,total_volunteers,retention_rate,avg_engagement_consistency,avg_tenure_months,total_activities,total_hours,total_beneficiaries,avg_reach_per_volunteer,avg_hours_per_volunteer,region,development_index,state_tier
+Andhra Pradesh,6,16.7,0.332,55.5,152,674.6,37255.0,6209.17,112.43,South,0.62,Tier2
+Arunachal Pradesh,10,20.0,0.195,48.9,126,572.1,1970.0,197.0,57.21,Northeast,0.41,Tier3
+Assam,6,16.7,0.318,48.2,132,644.6,92355.0,15392.5,107.43,Northeast,0.45,Tier3
+Bihar,14,28.6,0.195,51.9,192,926.5,33282.0,2377.29,66.18,East,0.35,Tier3
+Chhattisgarh,13,30.8,0.17,50.7,155,732.9,4185.0,321.92,56.38,Central,0.44,Tier3
+Goa,8,25.0,0.404,40.6,144,638.5,2722.0,340.25,79.81,West,0.81,Tier1
+Gujarat,8,37.5,0.256,47.5,138,655.8,7898.0,987.25,81.98,West,0.74,Tier1
+Haryana,6,66.7,0.209,46.3,83,396.2,1627.0,271.17,66.03,North,0.68,Tier2
+Himachal Pradesh,13,38.5,0.329,38.6,193,916.1,68378.0,5259.85,70.47,North,0.7,Tier2
+Jharkhand,6,50.0,0.169,32.1,44,198.2,696.0,116.0,33.03,East,0.4,Tier3
+Karnataka,9,33.3,0.402,32.3,131,601.3,6702.0,744.67,66.81,South,0.76,Tier1
+Kerala,9,77.8,0.358,27.0,101,489.7,7138.0,793.11,54.41,South,0.86,Tier1
+Madhya Pradesh,11,18.2,0.197,54.8,133,618.8,8354.0,759.45,56.25,Central,0.46,Tier3
+Maharashtra,10,20.0,0.288,35.8,100,467.6,2066.0,206.6,46.76,West,0.78,Tier1
+Manipur,5,20.0,0.243,38.8,54,263.2,862.0,172.4,52.64,Northeast,0.48,Tier3
+Meghalaya,8,25.0,0.194,48.0,102,460.7,45137.0,5642.12,57.59,Northeast,0.47,Tier3
+Mizoram,11,54.5,0.305,43.3,173,836.3,28554.0,2595.82,76.03,Northeast,0.53,Tier2
+Nagaland,4,25.0,0.18,43.1,35,150.1,507.0,126.75,37.52,Northeast,0.46,Tier3
+Odisha,10,50.0,0.265,37.6,155,637.9,2425.0,242.5,63.79,East,0.49,Tier2
+Punjab,7,57.1,0.239,41.8,116,533.1,5036.0,719.43,76.16,North,0.69,Tier2
+Rajasthan,7,28.6,0.339,38.8,90,427.0,4757.0,679.57,61.0,North,0.52,Tier2
+Sikkim,14,14.3,0.214,40.1,155,731.3,2918.0,208.43,52.24,Northeast,0.72,Tier1
+Tamil Nadu,12,33.3,0.261,40.1,198,901.9,10968.0,914.0,75.16,South,0.79,Tier1
+Telangana,9,0.0,0.271,47.9,167,744.8,3026.0,336.22,82.76,South,0.73,Tier1
+Tripura,4,50.0,0.348,46.0,87,403.3,1439.0,359.75,100.82,Northeast,0.5,Tier2
+Uttar Pradesh,4,50.0,0.432,55.2,133,635.5,6008.0,1502.0,158.88,North,0.42,Tier3
+Uttarakhand,11,36.4,0.221,48.6,169,793.3,53297.0,4845.18,72.12,North,0.63,Tier2
+West Bengal,5,20.0,0.241,52.3,82,370.6,1367.0,273.4,74.12,East,0.58,Tier2

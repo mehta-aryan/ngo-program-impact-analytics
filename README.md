@@ -31,26 +31,30 @@ and `data/raw/GENERATION_LOG.txt` in the meantime).
 | Phase | Focus | Status |
 |---|---|---|
 | 1 | Setup & Synthetic Data Generation | ✅ Complete |
-| 2 | Data Cleaning & Feature Engineering Pipeline | ⏳ Pending |
+| 2 | Data Cleaning & Feature Engineering Pipeline | ✅ Complete |
 | 3 | EDA & Statistical Hypothesis Testing | ⏳ Pending |
 | 4 | Clustering (State Performance Tiers) & Exploratory Logistic Regression | ⏳ Pending |
 | 5 | Streamlit Dashboard & Static Visual Reports | ⏳ Pending |
 | 6 | Automated Testing & Final Documentation | ⏳ Pending |
 
-## Repository Structure (current, Phase 1)
+## Repository Structure (current, through Phase 2)
 
 ```
 ngo-program-impact-analytics/
 ├── README.md                      <- this file
+├── Makefile                        <- convenience shortcuts for pipeline stages
 ├── requirements.txt                <- pip dependencies
 ├── environment.yml                 <- conda environment (alternative)
 ├── config/
-│   └── config.yaml                 <- all generation parameters (single source of truth)
+│   └── config.yaml                 <- all generation/cleaning parameters (single source of truth)
 ├── src/
-│   └── data_generation.py          <- synthetic data generation engine
+│   ├── data_generation.py          <- synthetic data generation engine (Phase 1)
+│   ├── cleaning.py                  <- missing values, dedup, standardization (Phase 2)
+│   ├── feature_engineering.py       <- derived analysis-ready feature tables (Phase 2)
+│   └── data_pipeline.py             <- orchestrates generation -> cleaning -> features
 ├── data/
-│   ├── raw/                        <- generated raw (intentionally messy) CSVs
-│   └── processed/                  <- (Phase 2) cleaned & engineered data
+│   ├── raw/                        <- generated raw (intentionally messy) CSVs + generation log
+│   └── processed/                  <- cleaned tables, feature tables, cleaning/FE audit logs
 ├── notebooks/                       <- (Phase 3) EDA notebooks
 ├── reports/
 │   └── figures/                     <- (Phase 5) exported static charts
@@ -59,45 +63,66 @@ ngo-program-impact-analytics/
 └── docs/                              <- (Phase 6) methodology & data dictionary
 ```
 
-## Phase 1 — What's Included
+## Phase 2 — What's Included
 
-- **`config/config.yaml`** — single source of truth for all synthetic-data
-  parameters: 6 programs, 28 Indian states (with region + synthetic
-  development index driving heterogeneity), volunteer counts, and all
-  "messiness" injection rates (missing values, duplicates, outliers,
-  inconsistent formatting, seasonality multipliers).
-- **`src/data_generation.py`** — a fully offline (no external API / network
-  dependency), seeded, reproducible script that generates four interlinked
-  tables:
-  - `programs_raw.csv` — 6 programs (dimension table)
-  - `states_raw.csv` — 28 states with region/tier metadata (dimension table)
-  - `volunteers_raw.csv` — 240+ synthetic volunteers with realistic messiness
-  - `program_activity_raw.csv` — thousands of activity log rows (fact table)
-    spanning Jan 2020 – Dec 2025, with seasonality, state heterogeneity,
-    missing values, duplicates, and outliers deliberately injected.
-  - A full audit trail of every injected data quality issue is written to
-    `data/raw/GENERATION_LOG.txt` on each run.
+- **`src/cleaning.py`** — reads the messy raw tables and produces clean,
+  analysis-ready tables in `data/processed/`:
+  - Standardizes all 28 state names from 55-137 messy raw string variants
+    (whitespace, casing, abbreviations) back to a canonical list.
+  - Parses 5 different real-world date string formats into a single
+    canonical datetime column.
+  - Detects and resolves near-duplicate volunteer registrations (keeping the
+    earliest / most-complete record) and drops exact-duplicate activity logs.
+  - Imputes missing values using **documented, defensible strategies**
+    (group-wise medians, not blind global means/constants) — age by
+    (state, program), hours by activity type, beneficiaries via an
+    effort-based ratio estimate. Contact fields (email/phone) are **never
+    fabricated** — missing values become an explicit `"Not Provided"`.
+  - Caps implausible outliers (e.g. 9999-hour activity logs, ages of 5 or
+    108) via non-destructive winsorization, always preserving the original
+    raw value in a parallel `_raw` column plus a boolean flag column.
+  - Every transformation is counted and logged to
+    `data/processed/CLEANING_REPORT.txt`.
 
-### How to run Phase 1
+- **`src/feature_engineering.py`** — derives three analysis-ready feature
+  tables from the cleaned data:
+  - `volunteer_features.csv` — tenure, total hours/beneficiaries,
+    reach-per-hour, active-months count, recency (months since last
+    activity), engagement consistency, and a retention flag.
+  - `state_monthly_features.csv` — monthly active volunteers, hours,
+    beneficiaries reached, and month-over-month growth % per state.
+  - `state_summary_features.csv` — all-time per-state rollups (retention
+    rate, avg reach per volunteer, avg engagement consistency) joined with
+    region/development-index/tier metadata, ready for Phase 4 clustering.
+  - Logged to `data/processed/FEATURE_ENGINEERING_LOG.txt`.
+
+- **`src/data_pipeline.py`** + **`Makefile`** — orchestrate all three stages
+  end-to-end, with flags to skip regeneration or run a single stage.
+
+### How to run Phase 1 + 2
 
 ```bash
 # 1. Create environment
 pip install -r requirements.txt
 # (or: conda env create -f environment.yml && conda activate ngo-analytics)
 
-# 2. Generate the synthetic dataset
-python src/data_generation.py
+# 2. Run the full pipeline (generation -> cleaning -> feature engineering)
+python src/data_pipeline.py
+# or: make pipeline
+
+# Other useful commands:
+python src/data_pipeline.py --skip-generation   # reuse existing data/raw/*.csv
+python src/data_pipeline.py --only cleaning     # run a single stage
+make clean-outputs                               # remove all generated CSVs
 ```
 
-This produces `data/raw/{programs_raw.csv, states_raw.csv, volunteers_raw.csv,
-program_activity_raw.csv}` plus `data/raw/GENERATION_LOG.txt`.
+This produces:
+- `data/raw/{programs_raw.csv, states_raw.csv, volunteers_raw.csv, program_activity_raw.csv, GENERATION_LOG.txt}`
+- `data/processed/{programs_clean.csv, states_clean.csv, volunteers_clean.csv, program_activity_clean.csv, CLEANING_REPORT.txt}`
+- `data/processed/{volunteer_features.csv, state_monthly_features.csv, state_summary_features.csv, FEATURE_ENGINEERING_LOG.txt}`
 
 ## Coming in Later Phases
 
-- **Phase 2:** Robust cleaning (deduplication, date/state standardization,
-  imputation strategy) + engineered features (reach-per-volunteer-hour,
-  retention rate, month-over-month growth) with a runnable end-to-end
-  pipeline script.
 - **Phase 3:** Exploratory data analysis, time-series trend analysis,
   correlation study, chi-square test of independence, and two-sample t-tests
   — each translated into plain-language business recommendations.
