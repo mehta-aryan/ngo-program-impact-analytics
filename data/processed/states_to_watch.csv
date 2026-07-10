@@ -1,0 +1,29 @@
+state,region,state_tier,performance_tier_label,retention_rate,avg_engagement_consistency,total_volunteers,avg_predicted_risk,n_volunteers
+Haryana,North,Tier2,High-Performing,66.7,0.209,6,0.641,6
+Telangana,South,Tier1,High-Performing,0.0,0.271,9,0.637,9
+Madhya Pradesh,Central,Tier3,Needs Support,18.2,0.197,11,0.624,11
+Gujarat,West,Tier1,High-Performing,37.5,0.256,8,0.624,8
+Uttarakhand,North,Tier2,High-Performing,36.4,0.221,11,0.619,11
+Chhattisgarh,Central,Tier3,Needs Support,30.8,0.17,13,0.611,13
+West Bengal,East,Tier2,Needs Support,20.0,0.241,5,0.603,5
+Bihar,East,Tier3,Needs Support,28.6,0.195,14,0.595,14
+Nagaland,Northeast,Tier3,Needs Support,25.0,0.18,4,0.562,4
+Tamil Nadu,South,Tier1,High-Performing,33.3,0.261,12,0.561,12
+Sikkim,Northeast,Tier1,High-Performing,14.3,0.214,14,0.558,14
+Arunachal Pradesh,Northeast,Tier3,Needs Support,20.0,0.195,10,0.544,10
+Meghalaya,Northeast,Tier3,Needs Support,25.0,0.194,8,0.544,8
+Andhra Pradesh,South,Tier2,Emerging / Moderate,16.7,0.332,6,0.541,6
+Punjab,North,Tier2,High-Performing,57.1,0.239,7,0.527,7
+Manipur,Northeast,Tier3,Needs Support,20.0,0.243,5,0.523,5
+Jharkhand,East,Tier3,Needs Support,50.0,0.169,6,0.517,6
+Assam,Northeast,Tier3,Emerging / Moderate,16.7,0.318,6,0.517,6
+Maharashtra,West,Tier1,High-Performing,20.0,0.288,10,0.513,10
+Tripura,Northeast,Tier2,Emerging / Moderate,50.0,0.348,4,0.499,4
+Mizoram,Northeast,Tier2,High-Performing,54.5,0.305,11,0.494,11
+Rajasthan,North,Tier2,High-Performing,28.6,0.339,7,0.471,7
+Himachal Pradesh,North,Tier2,High-Performing,38.5,0.329,13,0.471,13
+Goa,West,Tier1,High-Performing,25.0,0.404,8,0.445,8
+Kerala,South,Tier1,High-Performing,77.8,0.358,9,0.442,9
+Odisha,East,Tier2,Needs Support,50.0,0.265,10,0.423,10
+Karnataka,South,Tier1,High-Performing,33.3,0.402,9,0.38,9
+Uttar Pradesh,North,Tier3,Emerging / Moderate,50.0,0.432,4,0.357,4

@@ -33,11 +33,11 @@ and `data/raw/GENERATION_LOG.txt` in the meantime).
 | 1 | Setup & Synthetic Data Generation | ✅ Complete |
 | 2 | Data Cleaning & Feature Engineering Pipeline | ✅ Complete |
 | 3 | EDA & Statistical Hypothesis Testing | ✅ Complete |
-| 4 | Clustering (State Performance Tiers) & Exploratory Logistic Regression | ⏳ Pending |
+| 4 | Clustering (State Performance Tiers) & Exploratory Logistic Regression | ✅ Complete |
 | 5 | Streamlit Dashboard & Static Visual Reports | ⏳ Pending |
 | 6 | Automated Testing & Final Documentation | ⏳ Pending |
 
-## Repository Structure (current, through Phase 3)
+## Repository Structure (current, through Phase 4)
 
 ```
 ngo-program-impact-analytics/
@@ -51,17 +51,19 @@ ngo-program-impact-analytics/
 │   ├── data_generation.py          <- synthetic data generation engine (Phase 1)
 │   ├── cleaning.py                  <- missing values, dedup, standardization (Phase 2)
 │   ├── feature_engineering.py       <- derived analysis-ready feature tables (Phase 2)
-│   ├── data_pipeline.py             <- orchestrates generation -> cleaning -> features
-│   └── stats_analysis.py            <- EDA, correlations, chi-square, t-test (Phase 3)
+│   ├── data_pipeline.py             <- orchestrates all 5 pipeline stages
+│   ├── stats_analysis.py            <- EDA, correlations, chi-square, t-test (Phase 3)
+│   └── modeling.py                  <- PCA/K-Means clustering + exploratory logistic regression (Phase 4)
 ├── data/
 │   ├── raw/                        <- generated raw (intentionally messy) CSVs + generation log
-│   └── processed/                  <- cleaned tables, feature tables, cleaning/FE audit logs
+│   └── processed/                  <- cleaned tables, feature tables, cluster/risk outputs, audit logs
 ├── notebooks/
 │   ├── 01_EDA.ipynb                 <- thin notebook wrapper around stats_analysis.py
 │   └── _build_eda_notebook.py       <- utility that (re)generates the notebook JSON
 ├── reports/
-│   ├── STATS_REPORT.txt             <- full plain-language statistical report
-│   └── figures/                     <- 6 exported static PNG charts
+│   ├── STATS_REPORT.txt             <- full plain-language statistical report (Phase 3)
+│   ├── MODELING_REPORT.txt          <- full plain-language clustering/modeling report (Phase 4)
+│   └── figures/                     <- 10 exported static PNG charts
 ├── dashboard/                        <- (Phase 5) Streamlit app
 ├── tests/                            <- (Phase 6) pytest suite
 └── docs/                              <- (Phase 6) methodology & data dictionary
@@ -105,39 +107,78 @@ ngo-program-impact-analytics/
   notebook can never drift out of sync with the "real" pipeline script.
   Regenerate it any time with `python notebooks/_build_eda_notebook.py`.
 
-### How to run Phase 1 + 2 + 3
+## Phase 4 — What's Included
+
+> ⚠️ **Modeling framing notice:** every model in this phase is a
+> **lightweight, exploratory proof-of-concept** built on a small (28-state,
+> 240-volunteer), entirely synthetic dataset. Nothing here is a validated
+> predictive system, a causal model, or a production decision engine — see
+> the disclosure at the top of `src/modeling.py` for the full statement.
+
+- **`src/modeling.py`** — the full Phase 4 clustering + modeling engine:
+  - **PCA + K-Means state clustering.** Six state-level features (retention
+    rate, engagement consistency, log-transformed reach-per-volunteer,
+    hours-per-volunteer, volunteer count, development index) are
+    standardized and clustered. *k* is chosen empirically — inertia (elbow)
+    and silhouette score are computed across k=2–6, and rather than
+    blindly taking the silhouette argmax (which at n=28 can pick out an
+    unstable singleton cluster), the script selects the smallest k that is
+    within a small margin of the best silhouette score **and** keeps every
+    cluster at a viable size (≥3 states). This lands on **k=3**, which also
+    conveniently maps onto the existing High-Performing / Emerging /
+    Needs-Support framing. Clusters are labeled from their actual centroid
+    characteristics, not arbitrary indices.
+  - **Exploratory logistic regression.** Modeled at the *volunteer* level
+    (n=240, not the 28 states) for a statistically defensible sample size,
+    predicting `at_risk` (= not retained) from engagement consistency,
+    tenure, average monthly hours, state development index, and program
+    category. Reports accuracy/precision/recall/F1/ROC-AUC (with an
+    explicit small-sample caveat), a confusion matrix, and — the more
+    useful output for an exploratory model — **odds ratios per predictor**
+    with plain-language interpretation.
+  - **Combined "states to watch" table** — aggregates predicted volunteer
+    risk up to the state level and merges it with the cluster labels,
+    surfacing a genuinely interesting finding: a couple of states (e.g.
+    Telangana) cluster as "High-Performing" on aggregate output metrics
+    while still showing low retention and high individual-level predicted
+    risk — flagged explicitly as a real, useful disagreement between the
+    two models rather than smoothed over.
+
+### How to run Phase 1 + 2 + 3 + 4
 
 ```bash
 # 1. Create environment
 pip install -r requirements.txt
 # (or: conda env create -f environment.yml && conda activate ngo-analytics)
 
-# 2. Run the full data pipeline (generation -> cleaning -> feature engineering)
+# 2. Run the entire pipeline end-to-end (generation -> cleaning ->
+#    feature engineering -> stats/EDA -> clustering/modeling)
 python src/data_pipeline.py
 # or: make pipeline
 
-# 3. Run the EDA & statistical testing analysis
-python src/stats_analysis.py
-# or open notebooks/01_EDA.ipynb and "Run All"
+# Run an individual stage:
+python src/data_pipeline.py --only modeling
+# or: make models
 ```
 
 This additionally produces:
-- `reports/STATS_REPORT.txt` — full statistical report with business interpretations
-- `reports/figures/{01_volunteer_demographics, 02_monthly_hours_trend, 03_seasonality_pattern, 04_correlation_heatmaps, 05_chi_square_retention_by_program, 06_ttest_engagement_by_tier}.png`
+- `reports/MODELING_REPORT.txt` — full clustering + modeling report with business interpretations
+- `reports/figures/{07_kmeans_k_selection, 08_state_clusters_pca, 09_logit_coefficients, 10_logit_roc_curve}.png`
+- `data/processed/state_clusters.csv` — all 28 states with cluster assignment + tier label
+- `data/processed/logit_coefficients.csv` — exploratory model coefficients & odds ratios
+- `data/processed/states_to_watch.csv` — combined clustering + risk-model output for Phase 5
 
-## Key Findings So Far (Phase 3)
+## Key Findings So Far
 
-| Test | Result | Business Implication |
+| Analysis | Result | Business Implication |
 |---|---|---|
 | Chi-square: retention × program category | Not significant (p = 0.368) | Retention interventions should be organization-wide, not program-specific |
 | Two-sample t-test: engagement consistency, Tier1 vs Tier3 | **Significant** (p = 0.0017, Cohen's d ≈ 0.51) | Lagging states need coordination-capacity investment, not just recruitment |
+| K-Means clustering (k=3) | 14 High-Performing / 4 Emerging / 10 Needs-Support states | Gives leadership a concrete shortlist for coordination-capacity investment |
+| Exploratory logistic regression | Engagement consistency ↓ risk (OR≈0.45); tenure ↑ risk (OR≈2.06) | Consistency-building engagement tactics likely matter more than tenure alone |
 
 ## Coming in Later Phases
 
-- **Phase 4:** PCA + K-Means clustering to segment states into performance
-  tiers (with justified choice of *k*), and a logistic regression model
-  framed strictly as a **lightweight exploratory proof-of-concept** for
-  flagging at-risk states — **not** a production prediction system.
 - **Phase 5:** A Streamlit dashboard with interactive filters, KPI cards, a
   cluster/tier map, and hypothesis-test result panels; plus static exported
   charts for the written report.

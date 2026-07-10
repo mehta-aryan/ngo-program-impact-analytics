@@ -13,16 +13,18 @@
 
 PYTHON := python3
 
-.PHONY: install pipeline generate clean-data features clean-outputs help
+.PHONY: install pipeline generate clean-data features stats models clean-outputs help
 
 help:
 	@echo "Available targets:"
 	@echo "  make install        - install Python dependencies from requirements.txt"
-	@echo "  make pipeline       - run full pipeline (generate -> clean -> engineer)"
+	@echo "  make pipeline       - run full pipeline (generate -> clean -> engineer -> stats -> model)"
 	@echo "  make generate       - run synthetic data generation only"
 	@echo "  make clean-data     - run the cleaning stage only (reuses data/raw)"
 	@echo "  make features       - run feature engineering stage only"
-	@echo "  make clean-outputs  - delete generated CSVs under data/raw and data/processed"
+	@echo "  make stats          - run EDA & hypothesis-testing stage only"
+	@echo "  make models         - run clustering & exploratory modeling stage only"
+	@echo "  make clean-outputs  - delete generated CSVs/reports under data/ and reports/"
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -39,7 +41,14 @@ clean-data:
 features:
 	$(PYTHON) src/data_pipeline.py --only feature_engineering
 
+stats:
+	$(PYTHON) src/data_pipeline.py --only stats_analysis
+
+models:
+	$(PYTHON) src/data_pipeline.py --only modeling
+
 clean-outputs:
 	rm -f data/raw/*.csv data/raw/*.txt
 	rm -f data/processed/*.csv data/processed/*.txt
-	@echo "Removed generated data files under data/raw/ and data/processed/."
+	rm -f reports/*.txt reports/figures/*.png
+	@echo "Removed generated data files under data/raw/, data/processed/, and reports/."

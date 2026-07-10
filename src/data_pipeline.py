@@ -4,10 +4,14 @@ data_pipeline.py
 NGO Program Impact & Volunteer Analytics Platform
 Phase 2: End-to-End Pipeline Orchestrator
 
-Runs the full data pipeline in order:
+Runs the full analytics pipeline in order:
     1. data_generation.py    -> data/raw/*.csv        (synthetic, messy)
     2. cleaning.py            -> data/processed/*_clean.csv
     3. feature_engineering.py -> data/processed/*_features.csv
+    4. stats_analysis.py      -> reports/STATS_REPORT.txt + figures
+    5. modeling.py            -> reports/MODELING_REPORT.txt + figures +
+                                 data/processed/{state_clusters, logit_coefficients,
+                                 states_to_watch}.csv
 
 Usage
 -----
@@ -41,7 +45,7 @@ ch = logging.StreamHandler()
 ch.setFormatter(logging.Formatter("%(message)s"))
 logger.addHandler(ch)
 
-STAGE_ORDER = ["generation", "cleaning", "feature_engineering"]
+STAGE_ORDER = ["generation", "cleaning", "feature_engineering", "stats_analysis", "modeling"]
 
 
 def run_stage(stage_name):
@@ -60,6 +64,12 @@ def run_stage(stage_name):
     elif stage_name == "feature_engineering":
         import feature_engineering
         feature_engineering.main()
+    elif stage_name == "stats_analysis":
+        import stats_analysis
+        stats_analysis.main()
+    elif stage_name == "modeling":
+        import modeling
+        modeling.main()
     else:
         raise ValueError(f"Unknown pipeline stage: {stage_name}")
 
