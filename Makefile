@@ -13,7 +13,7 @@
 
 PYTHON := python3
 
-.PHONY: install pipeline generate clean-data features stats models clean-outputs help
+.PHONY: install pipeline generate clean-data features stats models test clean-outputs help
 
 help:
 	@echo "Available targets:"
@@ -24,6 +24,7 @@ help:
 	@echo "  make features       - run feature engineering stage only"
 	@echo "  make stats          - run EDA & hypothesis-testing stage only"
 	@echo "  make models         - run clustering & exploratory modeling stage only"
+	@echo "  make test           - run the automated pytest suite"
 	@echo "  make clean-outputs  - delete generated CSVs/reports under data/ and reports/"
 
 install:
@@ -46,6 +47,9 @@ stats:
 
 models:
 	$(PYTHON) src/data_pipeline.py --only modeling
+
+test:
+	$(PYTHON) -m pytest tests/ -v
 
 clean-outputs:
 	rm -f data/raw/*.csv data/raw/*.txt

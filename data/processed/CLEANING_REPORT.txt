@@ -1,42 +1,42 @@
-2026-07-09 20:54:08,121 | INFO | ==============================================================================
-2026-07-09 20:54:08,121 | INFO | NGO Program Impact & Volunteer Analytics Platform - CLEANING REPORT
-2026-07-09 20:54:08,121 | INFO | ==============================================================================
-2026-07-09 20:54:08,121 | INFO | 
+2026-07-10 07:56:31,630 | INFO | ==============================================================================
+2026-07-10 07:56:31,630 | INFO | NGO Program Impact & Volunteer Analytics Platform - CLEANING REPORT
+2026-07-10 07:56:31,630 | INFO | ==============================================================================
+2026-07-10 07:56:31,630 | INFO | 
 --- Loading raw tables from /home/claude/ngo-program-impact-analytics/data/raw ---
-2026-07-09 20:54:08,130 | INFO | Loaded: programs=6, states=28, volunteers=247, activity=3718 rows
-2026-07-09 20:54:08,133 | INFO | 
+2026-07-10 07:56:31,639 | INFO | Loaded: programs=6, states=28, volunteers=247, activity=3718 rows
+2026-07-10 07:56:31,641 | INFO | 
 ==============================================================================
-2026-07-09 20:54:08,133 | INFO | CLEANING: volunteers table
-2026-07-09 20:54:08,133 | INFO | ==============================================================================
-2026-07-09 20:54:08,134 | INFO | State standardization on 'state': 55 raw unique variants -> 28 canonical states. 0 rows unresolved (set to NaN).
-2026-07-09 20:54:08,137 | INFO | Date standardization on 'join_date' -> 'join_date_clean': 247/247 rows parsed successfully, 0 rows unparseable (set to NaT).
-2026-07-09 20:54:08,144 | INFO | Duplicate registration detection: 7 duplicate groups found (14 total rows involved). Kept earliest/most-complete record per group; dropped 7 redundant duplicate rows.
-2026-07-09 20:54:08,146 | INFO | Age imputation: 8 missing values filled using group median (state, primary_program_id), falling back to global median (32.0) where a group had no observed ages.
-2026-07-09 20:54:08,148 | INFO | Age outlier capping: 1 implausible values (outside [15, 90]) winsorized. Original values preserved in 'age_raw'; 'age_capped_flag' marks affected rows.
-2026-07-09 20:54:08,149 | INFO | Contact fields: 28 missing emails and 22 missing phones set to explicit 'Not Provided' (never fabricated).
-2026-07-09 20:54:08,150 | INFO | Dropped 0 rows with unresolvable state values (cannot be reliably analyzed at state level).
-2026-07-09 20:54:08,154 | INFO | Volunteers cleaning complete: 247 raw rows -> 240 clean rows (7 duplicate registrations removed, 0 unresolved-state rows removed).
-2026-07-09 20:54:08,154 | INFO | 
+2026-07-10 07:56:31,641 | INFO | CLEANING: volunteers table
+2026-07-10 07:56:31,641 | INFO | ==============================================================================
+2026-07-10 07:56:31,642 | INFO | State standardization on 'state': 55 raw unique variants -> 28 canonical states. 0 rows unresolved (set to NaN).
+2026-07-10 07:56:31,645 | INFO | Date standardization on 'join_date' -> 'join_date_clean': 247/247 rows parsed successfully, 0 rows unparseable (set to NaT).
+2026-07-10 07:56:31,651 | INFO | Duplicate registration detection: 7 duplicate groups found (14 total rows involved). Kept earliest/most-complete record per group; dropped 7 redundant duplicate rows.
+2026-07-10 07:56:31,653 | INFO | Age imputation: 8 missing values filled using group median (state, primary_program_id), falling back to global median (32.0) where a group had no observed ages.
+2026-07-10 07:56:31,655 | INFO | Age outlier capping: 1 implausible values (outside [15, 90]) winsorized. Original values preserved in 'age_raw'; 'age_capped_flag' marks affected rows.
+2026-07-10 07:56:31,656 | INFO | Contact fields: 28 missing emails and 22 missing phones set to explicit 'Not Provided' (never fabricated).
+2026-07-10 07:56:31,657 | INFO | Dropped 0 rows with unresolvable state values (cannot be reliably analyzed at state level).
+2026-07-10 07:56:31,660 | INFO | Volunteers cleaning complete: 247 raw rows -> 240 clean rows (7 duplicate registrations removed, 0 unresolved-state rows removed).
+2026-07-10 07:56:31,660 | INFO | 
 ==============================================================================
-2026-07-09 20:54:08,154 | INFO | CLEANING: program_activity table
-2026-07-09 20:54:08,154 | INFO | ==============================================================================
-2026-07-09 20:54:08,159 | INFO | State standardization on 'state': 137 raw unique variants -> 28 canonical states. 0 rows unresolved (set to NaN).
-2026-07-09 20:54:08,186 | INFO | Date standardization on 'activity_date' -> 'activity_date_clean': 3718/3718 rows parsed successfully, 0 rows unparseable (set to NaT).
-2026-07-09 20:54:08,190 | INFO | Exact-duplicate activity logs removed: 72 rows (same volunteer, program, state, date, type, hours, and beneficiaries; kept first occurrence).
-2026-07-09 20:54:08,192 | INFO | Dropped 0 rows with unresolvable state and 0 rows with unparseable activity_date (some rows may overlap both).
-2026-07-09 20:54:08,193 | INFO | Hours outlier capping: 37 values above the 16-hour/day plausibility ceiling winsorized. Original values preserved in 'hours_contributed_raw'.
-2026-07-09 20:54:08,195 | INFO | Hours imputation: 150 missing values filled using the median hours for the same activity_type (fallback: global median 4.50).
-2026-07-09 20:54:08,220 | INFO | Beneficiaries imputation: 330 missing values estimated using the observed median beneficiaries-per-hour ratio for the same (state, program_id) group, applied to that record's hours (fallback: global ratio 3.86 benef/hr).
-2026-07-09 20:54:08,222 | INFO | Dropped 106 activity rows referencing a volunteer_id that did not survive volunteer-table cleaning (orphaned foreign keys).
-2026-07-09 20:54:08,227 | INFO | Program activity cleaning complete: 3718 raw rows -> 3540 clean rows.
-2026-07-09 20:54:08,246 | INFO | 
+2026-07-10 07:56:31,660 | INFO | CLEANING: program_activity table
+2026-07-10 07:56:31,660 | INFO | ==============================================================================
+2026-07-10 07:56:31,666 | INFO | State standardization on 'state': 137 raw unique variants -> 28 canonical states. 0 rows unresolved (set to NaN).
+2026-07-10 07:56:31,692 | INFO | Date standardization on 'activity_date' -> 'activity_date_clean': 3718/3718 rows parsed successfully, 0 rows unparseable (set to NaT).
+2026-07-10 07:56:31,696 | INFO | Exact-duplicate activity logs removed: 72 rows (same volunteer, program, state, date, type, hours, and beneficiaries; kept first occurrence).
+2026-07-10 07:56:31,697 | INFO | Dropped 0 rows with unresolvable state and 0 rows with unparseable activity_date (some rows may overlap both).
+2026-07-10 07:56:31,698 | INFO | Hours outlier capping: 37 values above the 16-hour/day plausibility ceiling winsorized. Original values preserved in 'hours_contributed_raw'.
+2026-07-10 07:56:31,700 | INFO | Hours imputation: 150 missing values filled using the median hours for the same activity_type (fallback: global median 4.50).
+2026-07-10 07:56:31,726 | INFO | Beneficiaries imputation: 330 missing values estimated using the observed median beneficiaries-per-hour ratio for the same (state, program_id) group, applied to that record's hours (fallback: global ratio 3.86 benef/hr).
+2026-07-10 07:56:31,728 | INFO | Dropped 106 activity rows referencing a volunteer_id that did not survive volunteer-table cleaning (orphaned foreign keys).
+2026-07-10 07:56:31,732 | INFO | Program activity cleaning complete: 3718 raw rows -> 3540 clean rows.
+2026-07-10 07:56:31,750 | INFO | 
 ==============================================================================
-2026-07-09 20:54:08,246 | INFO | CLEANING SUMMARY
-2026-07-09 20:54:08,246 | INFO | ==============================================================================
-2026-07-09 20:54:08,246 | INFO | programs_clean.csv:           6 rows
-2026-07-09 20:54:08,246 | INFO | states_clean.csv:             28 rows
-2026-07-09 20:54:08,246 | INFO | volunteers_clean.csv:         240 rows
-2026-07-09 20:54:08,246 | INFO | program_activity_clean.csv:   3540 rows
-2026-07-09 20:54:08,246 | INFO | 
+2026-07-10 07:56:31,750 | INFO | CLEANING SUMMARY
+2026-07-10 07:56:31,750 | INFO | ==============================================================================
+2026-07-10 07:56:31,750 | INFO | programs_clean.csv:           6 rows
+2026-07-10 07:56:31,750 | INFO | states_clean.csv:             28 rows
+2026-07-10 07:56:31,750 | INFO | volunteers_clean.csv:         240 rows
+2026-07-10 07:56:31,750 | INFO | program_activity_clean.csv:   3540 rows
+2026-07-10 07:56:31,750 | INFO | 
 All cleaned files written to: /home/claude/ngo-program-impact-analytics/data/processed
-2026-07-09 20:54:08,246 | INFO | Full cleaning audit log persisted to: /home/claude/ngo-program-impact-analytics/data/processed/CLEANING_REPORT.txt
+2026-07-10 07:56:31,750 | INFO | Full cleaning audit log persisted to: /home/claude/ngo-program-impact-analytics/data/processed/CLEANING_REPORT.txt
