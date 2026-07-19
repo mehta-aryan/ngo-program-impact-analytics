@@ -327,12 +327,12 @@ with tab_states:
     map_df = map_df.dropna(subset=["lat", "lon"])
 
     tier_color_map = {
-        "High-Performing": [85, 168, 104],
-        "Emerging / Moderate": [221, 132, 82],
-        "Needs Support": [196, 78, 82],
+        "High-Performing": "#55A868",
+        "Emerging / Moderate": "#DD8452",
+        "Needs Support": "#C44E52",
     }
     map_df["color"] = map_df["performance_tier_label"].map(
-        lambda t: tier_color_map.get(t, [128, 128, 128])
+        lambda t: tier_color_map.get(t, "#808080")
     )
     map_df["radius"] = 15000 + (map_df["total_volunteers"] * 3000)
 
